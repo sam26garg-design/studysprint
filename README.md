@@ -38,16 +38,16 @@ Students often struggle to see where their study time actually goes, which subje
 ### Desktop View
 | Alerts & Dashboard KPIs | Log Form & Chart |
 | :---: | :---: |
-| ![Desktop 1](screenshots/Dashboard_Desktop1.png) | ![Desktop 2](screenshots/Dashboard_Desktop2.png) |
+| ![Desktop 1](screenshots/Dashboard_Desktop1.png.png) | ![Desktop 2](screenshots/Dashboard_Desktop2.png.png) |
 | **Exams & Subject Targets** | **Paginated History & Filters** |
-| ![Desktop 3](screenshots/Dashboard_Desktop3.png) | ![Desktop 4](screenshots/Dashboard_Desktop4.png) |
+| ![Desktop 3](screenshots/Dashboard_Desktop3.png.png) | ![Desktop 4](screenshots/Dashboard_Desktop4.png.png) |
 
 ### Mobile View
 | Screen 1 | Screen 2 | Screen 3 | Screen 4 |
 | :---: | :---: | :---: | :---: |
-| ![Mobile 1](screenshots/Mobile_Dashboard1.png) | ![Mobile 2](screenshots/Mobile_Dashboard2.png) | ![Mobile 3](screenshots/Mobile_Dashboard3.png) | ![Mobile 4](screenshots/Mobile_Dashboard4.png) |
+| ![Mobile 1](screenshots/Mobile_Dashboard1.png.png) | ![Mobile 2](screenshots/Mobile_Dashboard2.png.png) | ![Mobile 3](screenshots/Mobile_Dashboard3.png.png) | ![Mobile 4](screenshots/Mobile_Dashboard4.png.png) |
 | **Screen 5** | **Screen 6** | **Screen 7** | **Screen 8** |
-| ![Mobile 5](screenshots/Mobile_Dashboard5.png) | ![Mobile 6](screenshots/Mobile_Dashboard6.png) | ![Mobile 7](screenshots/Mobile_Dashboard7.png) | ![Mobile 8](screenshots/Mobile_Dashboard8.png) |
+| ![Mobile 5](screenshots/Mobile_Dashboard5.png.png) | ![Mobile 6](screenshots/Mobile_Dashboard6.png.png) | ![Mobile 7](screenshots/Mobile_Dashboard7.png.png) | ![Mobile 8](screenshots/Mobile_Dashboard8.png.png) |
 
 
 ## Tools, Libraries & AI Disclosure
