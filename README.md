@@ -16,7 +16,7 @@ Students often struggle to see where their study time actually goes, which subje
 
 ### Core Mandatory Features (F1–F6)
 * **F1 — Log Study Sessions & Input Validation:** Log date, subject (preset or custom saved subjects), topic/chapter, duration in minutes (with `25m`, `45m`, `60m`, `90m` quick-fill chips), and a `1–5` confidence rating. Rejects blank fields, zero/negative/excessive durations, and future or invalid calendar dates with clear error feedback.
-* **F2 — Persistent Saved History:** Displays all logged sessions newest-first with Gmail-style pagination (10 records per page). All sessions, goals, custom subjects, and exams persist locally in the browser (`localStorage`) across refreshes and restarts without requiring an account.
+* **F2 — Persistent Saved History:** Displays all logged sessions newest-first with pagination (10 records per page). All sessions, goals, custom subjects, and exams persist locally in the browser (`localStorage`) across refreshes and restarts without requiring an account.
 * **F3 — Instant Edit & Delete:** Edit any logged session via an inline modal or delete records in one click. Dashboard totals, progress bars, charts, weakest-subject analysis, and smart alerts recalculate immediately.
 * **F4 — Multi-Criteria Filter & Search:** Filter study history by subject, custom start/end date range, or live keyword search across subjects and topics.
 * **F5 — Weekly Goal & Interactive Dashboard:** Configurable overall weekly study target (in hours) with a live progress ring, progress bar, rolling 7-day total duration (`Xh Ym` format), weakest-subject detection (lowest average confidence), and an interactive **Study Time per Subject** bar chart (toggleable between *Last 7 Days* and *All Time*).
