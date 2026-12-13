@@ -63,10 +63,23 @@ In accordance with the IAIB 2026 submission guidelines, all tools and libraries 
 
 ---
 
+## Manual Testing Performed
+
+All checks below were run manually in the browser on desktop and mobile viewport sizes:
+
+| Area Checked | Result |
+| :--- | :--- |
+| Form validation (blank fields, `0` / negative minutes, future or invalid dates) | Rejected with inline error banner and alert popup |
+| Add, edit, and delete study sessions | Totals, chart, weakest subject, progress ring/bar, and alerts update immediately |
+| Browser refresh persistence (`localStorage`) | Sessions, custom subjects, weekly goal, subject targets, and exams persist after reload |
+| Empty dashboard state (`Clear All` two-step confirm) | Clears cleanly with welcoming empty-state prompt and restores via `Load Demo Data` |
+| Rolling 7-day window & weakest-subject calculation | Counts today plus the 6 prior days; flags lowest recorded confidence with average tie-breaker |
+| Responsive mobile layout & 10-per-page pagination | Reflows without horizontal overflow and paginates history cleanly |
+
 ## How to Run Locally
 
-No build tools, package managers, or backend servers are required:
+No build step, package manager, or backend server is required (an internet connection is needed on first load for CDN-hosted Tailwind CSS, Chart.js, and Google Fonts, while all study data is stored locally in `localStorage`):
 
-1. Clone or download this repository:
+1. Clone the repository:
    ```bash
    git clone [https://github.com/sam26garg-design/studysprint.git](https://github.com/sam26garg-design/studysprint.git)
