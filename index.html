@@ -122,7 +122,7 @@
         </div>
       </div>
 
-      <!-- KPI 3: Weakest Subject (Lowest Recorded Confidence) -->
+      <!-- KPI 3: Weakest Subject (Lowest Recorded Confidence + Weakest Avg when distinct) -->
       <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-sm transition">
         <div class="flex items-center justify-between">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Needs Attention</p>
@@ -130,7 +130,7 @@
         </div>
         <div class="mt-3">
           <span id="kpiWeakestSubject" class="text-xl font-extrabold text-rose-600 block truncate">—</span>
-          <span id="kpiWeakestDetail" class="text-xs text-slate-500 mt-1.5 block">Log a session to analyze</span>
+          <span id="kpiWeakestDetail" class="text-xs text-slate-500 mt-1.5 block leading-relaxed">Log a session to analyze</span>
         </div>
       </div>
     </section>
@@ -1153,33 +1153,73 @@
       const subjectConfidenceMap = {};
       sessions.forEach(s => {
         if (!subjectConfidenceMap[s.subject]) {
-          subjectConfidenceMap[s.subject] = { totalConf: 0, count: 0 };
+          subjectConfidenceMap[s.subject] = { totalConf: 0, count: 0, minConf: s.confidence };
         }
         subjectConfidenceMap[s.subject].totalConf += s.confidence;
         subjectConfidenceMap[s.subject].count += 1;
+        subjectConfidenceMap[s.subject].minConf = Math.min(subjectConfidenceMap[s.subject].minConf, s.confidence);
       });
 
-      let weakestSubj = null;
+      let weakestAbsSubj = null;
+      let weakestMinConf = Infinity;
+      let weakestAbsAvgConf = Infinity;
+
+      let weakestAvgSubj = null;
       let lowestAvgConf = Infinity;
+      let weakestAvgMinConf = Infinity;
+
       Object.entries(subjectConfidenceMap).forEach(([subj, stats]) => {
         const avg = stats.totalConf / stats.count;
-        if (avg < lowestAvgConf) {
+
+        // 1. Lowest individual recorded confidence (tie-break by lower average)
+        if (
+          stats.minConf < weakestMinConf ||
+          (stats.minConf === weakestMinConf && avg < weakestAbsAvgConf)
+        ) {
+          weakestMinConf = stats.minConf;
+          weakestAbsAvgConf = avg;
+          weakestAbsSubj = subj;
+        }
+
+        // 2. Lowest average confidence (tie-break by lower single score)
+        if (
+          avg < lowestAvgConf ||
+          (avg === lowestAvgConf && stats.minConf < weakestAvgMinConf)
+        ) {
           lowestAvgConf = avg;
-          weakestSubj = subj;
+          weakestAvgMinConf = stats.minConf;
+          weakestAvgSubj = subj;
         }
       });
 
-      if (weakestSubj) {
-        document.getElementById('kpiWeakestSubject').textContent = weakestSubj;
-        document.getElementById('kpiWeakestDetail').textContent = `Avg confidence: ${lowestAvgConf.toFixed(1)} / 5`;
+      const kpiSubjEl = document.getElementById('kpiWeakestSubject');
+      const kpiDetailEl = document.getElementById('kpiWeakestDetail');
+
+      if (!weakestAbsSubj) {
+        kpiSubjEl.textContent = '—';
+        kpiDetailEl.textContent = 'Log a session to analyze';
+      } else if (weakestAbsSubj === weakestAvgSubj) {
+        kpiSubjEl.textContent = weakestAbsSubj;
+        kpiDetailEl.textContent = `Lowest: ${weakestMinConf}/5 · Avg: ${weakestAbsAvgConf.toFixed(1)}/5`;
       } else {
-        document.getElementById('kpiWeakestSubject').textContent = '—';
-        document.getElementById('kpiWeakestDetail').textContent = 'Log a session to analyze';
+        kpiSubjEl.textContent = weakestAbsSubj;
+        kpiDetailEl.textContent =
+          `Lowest: ${weakestMinConf}/5 · Weakest avg: ${weakestAvgSubj} (${lowestAvgConf.toFixed(1)}/5)`;
       }
 
       renderSubjectChart(chartScope === '7d' ? recentSessions : sessions);
       renderSubjectTargetsList(subjectMinutes7d);
-      renderSmartAlerts(totalMinutes7d, goalMinutes, remainingMinutes, weakestSubj, lowestAvgConf, subjectMinutes7d);
+      renderSmartAlerts(
+        totalMinutes7d,
+        goalMinutes,
+        remainingMinutes,
+        weakestAbsSubj,
+        weakestMinConf,
+        weakestAbsAvgConf,
+        weakestAvgSubj,
+        lowestAvgConf,
+        subjectMinutes7d
+      );
     }
 
     function renderSubjectTargetsList(subjectMinutes7d) {
@@ -1299,7 +1339,17 @@
       });
     }
 
-    function renderSmartAlerts(totalMinutes7d, goalMinutes, remainingMinutes, weakestSubj, lowestAvgConf, subjectMinutes7d) {
+    function renderSmartAlerts(
+      totalMinutes7d,
+      goalMinutes,
+      remainingMinutes,
+      weakestAbsSubj,
+      weakestMinConf,
+      weakestAbsAvgConf,
+      weakestAvgSubj,
+      lowestAvgConf,
+      subjectMinutes7d
+    ) {
       const container = document.getElementById('alertsSection');
       const alerts = [];
 
@@ -1405,11 +1455,15 @@
       }
 
       // 5. Confidence-based Revision Alert
-      if (weakestSubj && lowestAvgConf <= 2.5) {
+      if (weakestAbsSubj && weakestMinConf <= 2) {
+        const avgClause =
+          weakestAvgSubj && weakestAvgSubj !== weakestAbsSubj
+            ? ` Weakest average is ${weakestAvgSubj} (${lowestAvgConf.toFixed(1)}/5).`
+            : ` (avg ${weakestAbsAvgConf.toFixed(1)}/5).`;
         alerts.push({
           type: 'warning',
           badge: 'Low Confidence',
-          text: `${weakestSubj} has the lowest average confidence (${lowestAvgConf.toFixed(1)}/5). Prioritize active revision here.`
+          text: `${weakestAbsSubj} has a recorded confidence of ${weakestMinConf}/5.${avgClause} Prioritize active revision here.`
         });
       }
 
