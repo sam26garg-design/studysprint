@@ -36,10 +36,10 @@ Students often struggle to see where their study time actually goes, which subje
 ## Screenshots
 
 ### Desktop View
-| Alerts & Dashboard KPIs | Log Form & Chart |
+| Alerts & Dashboard KPIs | Log Form & Filters |
 | :---: | :---: |
 | ![Desktop 1](screenshots/Dashboard_Desktop1.png.png) | ![Desktop 2](screenshots/Dashboard_Desktop2.png.png) |
-| **Exams & Subject Targets** | **Paginated History & Filters** |
+| **Chart and Session History** | **Exam Countdown and Subect Goals** |
 | ![Desktop 3](screenshots/Dashboard_Desktop3.png.png) | ![Desktop 4](screenshots/Dashboard_Desktop4.png.png) |
 
 ### Mobile View
